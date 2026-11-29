@@ -17,16 +17,7 @@ const packages = [
   { name: "Weekly Lite", price: 70 }
 ];
 
-let selectedPackage = null;
-let selectedPayment = null;
-
-const productsList = document.getElementById("productsList");
-const selectedPackageDisplay = document.getElementById("selectedPackage");
-const orderForm = document.getElementById("orderForm");
-const message = document.getElementById("message");
-
-// PAYMENT QR DETAILSeSewa: {
-   const paymentQRs = {
+const paymentQRs = {
   eSewa: {
     image: "WhatsApp Image 2026-11-27 at 17.22.08.jpeg",
     title: "Pay with eSewa"
@@ -37,7 +28,18 @@ const message = document.getElementById("message");
   }
 };
 
-// DISPLAY PRODUCTS
+let selectedPackage = null;
+let selectedPayment = null;
+
+const productsList = document.getElementById("productsList");
+const selectedPackageText = document.getElementById("selectedPackage");
+const qrPayment = document.getElementById("qrPayment");
+const qrTitle = document.getElementById("qrTitle");
+const qrImage = document.getElementById("qrImage");
+const qrAccount = document.getElementById("qrAccount");
+const message = document.getElementById("message");
+
+// Display diamond packages
 packages.forEach((item) => {
   const card = document.createElement("div");
   card.className = "product-card";
@@ -49,80 +51,78 @@ packages.forEach((item) => {
   price.textContent = "Rs. " + item.price;
 
   const button = document.createElement("button");
-  button.textContent = "SELECT PACKAGE";
+  button.type = "button";
+  button.textContent = "Select Package";
 
   button.addEventListener("click", () => {
     selectedPackage = item;
 
-    selectedPackageDisplay.textContent =
+    selectedPackageText.textContent =
       item.name + " - Rs. " + item.price;
 
-    document.querySelectorAll(".product-card button")
-      .forEach(btn => btn.textContent = "SELECT PACKAGE");
-
-    button.textContent = "SELECTED ✓";
-
     message.textContent = "";
-
-    document.getElementById("order").scrollIntoView({
-      behavior: "smooth"
-    });
   });
 
   card.append(heading, price, button);
   productsList.appendChild(card);
 });
 
-// PAYMENT SELECTION AND QR DISPLAY
-document.querySelectorAll(".payment-btn").forEach(button => {
+// Select payment method
+document.querySelectorAll("[data-payment]").forEach((button) => {
   button.addEventListener("click", () => {
-
     selectedPayment = button.dataset.payment;
 
-    document.querySelectorAll(".payment-btn")
-      .forEach(btn => btn.classList.remove("selected"));
+    const payment = paymentQRs[selectedPayment];
+    if (!payment) return;
 
-    button.classList.add("selected");
+    qrTitle.textContent = payment.title;
+    qrImage.hidden = false;
+    qrAccount.textContent = "Sujal Shrestha";
+    qrImage.src = payment.image;
+    qrPayment.hidden = false;
 
-    const qr = paymentQRs[selectedPayment];
-
-    document.getElementById("qrTitle").textContent = qr.title;
-    document.getElementById("qrImage").src = qr.image;
-    document.getElementById("qrAccount").textContent = "Sujal Shrestha";
-
-    document.getElementById("qrPayment").hidden = false;
-
-    message.textContent =
-      selectedPayment + " QR selected.";
-
+    message.textContent = "";
   });
 });
 
-// ORDER FORM
-orderForm.addEventListener("submit", (event) => {
+// Handle missing QR images
+qrImage.addEventListener("error", () => {
+  qrImage.hidden = true;
+  qrAccount.textContent = "QR image not found. Check the filename.";
+});
 
+qrImage.addEventListener("load", () => {
+  qrImage.hidden = false;
+});
+
+// Order form
+document.getElementById("orderForm").addEventListener("submit", (event) => {
   event.preventDefault();
 
   const uid = document.getElementById("uid").value.trim();
   const nickname = document.getElementById("nickname").value.trim();
 
-  if (!/^\d{5,20}$/.test(uid)) {
-    message.textContent = "Please enter a valid Player UID.";
+  if (!selectedPackage) {
+    message.textContent = "Please select a diamond package.";
     return;
   }
 
-  if (!selectedPackage) {
-    message.textContent = "Please select a package.";
+  if (!/^\d{5,20}$/.test(uid)) {
+    message.textContent = "Please enter a valid-looking Player UID.";
     return;
   }
 
   if (!selectedPayment) {
-    message.textContent = "Please select a payment method.";
+    message.textContent = "Please select eSewa or Khalti.";
     return;
   }
 
   message.textContent =
-    "ORDER PREVIEW | " +
-    selectedPackage.name +
-    " | UID: " + uid +
-    " | Player: " + (nickname || "Not provided") +
+    "ORDER PREVIEW\n\n" +
+    "Package: " + selectedPackage.name + "\n" +
+    "Amount: Rs. " + selectedPackage.price + "\n" +
+    "Player UID: " + uid + "\n" +
+    "Player Name: " + (nickname || "Not provided") + "\n" +
+    "Payment: " + selectedPayment + "\n\n" +
+    "This is only an order preview. Payment is not verified and diamonds have not been delivered.";
+});
