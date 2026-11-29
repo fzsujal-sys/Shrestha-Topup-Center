@@ -4,52 +4,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SHRESTHA TOPUP CENTER - Free Fire Bangladesh Diamond Top-up">
+
+  <meta name="description" content="SHRESTHA TOPUP CENTER - Free Fire BD Diamond Top-up">
+
   <title>SHRESTHA TOPUP CENTER | Free Fire BD</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
   <header class="navbar">
     <div class="logo">🔥 SHRESTHA TOPUP CENTER</div>
+
     <nav>
       <a href="#home">Home</a>
       <a href="#products">Diamonds</a>
+      <a href="#order">Order</a>
       <a href="#support">Support</a>
     </nav>
   </header>
 
+  <!-- HERO SECTION -->
   <section class="hero" id="home">
     <div class="hero-content">
       <span class="region">BANGLADESH SERVER (BD)</span>
+
       <h1>FREE FIRE DIAMONDS</h1>
-      <p>Top up your favourite game with SHRESTHA TOPUP CENTER.</p>
-      <a href="#products" class="hero-btn">BUY DIAMONDS</a>
+
+      <p>Power up your game with SHRESTHA TOPUP CENTER.</p>
+
+      <a href="#products" class="hero-btn">
+        BUY DIAMONDS
+      </a>
     </div>
   </section>
 
   <main>
+
+    <!-- PRODUCTS -->
     <section id="products">
       <h2>💎 Diamond Packages</h2>
-      <p class="subtitle">Choose your preferred diamond package.</p>
+
+      <p class="subtitle">
+        Choose your favourite diamond package.
+      </p>
 
       <div class="products" id="productsList"></div>
     </section>
 
+    <!-- ORDER SECTION -->
     <section class="order-section" id="order">
+
       <h2>Place Your Order</h2>
 
       <form id="orderForm">
+
         <label for="uid">Free Fire Player UID</label>
+
         <input
           type="text"
           id="uid"
           placeholder="Enter your Player UID"
+          inputmode="numeric"
           required
         >
 
-        <label for="nickname">Player Nickname (optional)</label>
+        <label for="nickname">
+          Player Nickname (Optional)
+        </label>
+
         <input
           type="text"
           id="nickname"
@@ -57,34 +82,108 @@
         >
 
         <label>Selected Package</label>
-        <div id="selectedPackage">Please select a package first.</div>
 
-        <label>Payment Method</label>
-        <div class="payments">
-          <button type="button" class="payment-btn" data-payment="eSewa">
-            eSewa
-          </button>
-          <button type="button" class="payment-btn" data-payment="Khalti">
-            Khalti
-          </button>
+        <div id="selectedPackage">
+          Please select a package first.
         </div>
 
+        <!-- PAYMENT METHODS -->
+        <label>Choose Payment Method</label>
+
+        <div class="payments">
+
+          <button
+            type="button"
+            class="payment-btn"
+            data-payment="eSewa">
+            eSewa
+          </button>
+
+          <button
+            type="button"
+            class="payment-btn"
+            data-payment="Khalti">
+            Khalti
+          </button>
+
+        </div>
+
+        <!-- PAYMENT QR DISPLAY -->
+        <div id="qrPayment" class="qr-payment" hidden>
+
+          <h3 id="qrTitle">Scan to Pay</h3>
+
+          <img
+            id="qrImage"
+            src=""
+            alt="Selected payment QR code"
+          >
+
+          <p id="qrAccount">Sujal Shrestha</p>
+
+          <p>
+            Scan this QR using your selected wallet.
+          </p>
+
+          <p class="qr-warning">
+            Please pay the exact order amount.
+          </p>
+
+        </div>
+
+        <!-- ORDER BUTTON -->
         <button type="submit" class="order-btn">
           CONTINUE TO ORDER
         </button>
 
         <p id="message"></p>
+
       </form>
+
     </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section">
+
+      <h2>Why Choose Us?</h2>
+
+      <div class="products">
+
+        <div class="product-card">
+          <h3>🔒 Secure Payments</h3>
+          <p>eSewa and Khalti QR payments.</p>
+        </div>
+
+        <div class="product-card">
+          <h3>💎 Diamond Packages</h3>
+          <p>Multiple Free Fire BD packages.</p>
+        </div>
+
+        <div class="product-card">
+          <h3>🎧 Customer Support</h3>
+          <p>We're here to help with your orders.</p>
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer id="support">
-    <h3>SHRESTHA TOPUP CENTER</h3>
-    <p>Free Fire BD Diamond Store</p>
-    <p>Secure Payments | Customer Support</p>
+
+    <h3>🔥 SHRESTHA TOPUP CENTER</h3>
+
+    <p>Free Fire Bangladesh Diamond Store</p>
+
+    <p>eSewa | Khalti</p>
+
     <p>© 2026 SHRESTHA TOPUP CENTER</p>
+
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>
