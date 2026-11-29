@@ -1,4 +1,5 @@
 
+/* GLOBAL SETTINGS */
 * {
   margin: 0;
   padding: 0;
@@ -15,6 +16,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
+/* NAVIGATION */
 .navbar {
   background: #100b20;
   padding: 20px 7%;
@@ -46,12 +48,18 @@ nav a:hover {
   color: #bd83ff;
 }
 
+/* HERO SECTION */
 .hero {
   min-height: 350px;
   padding: 90px 20px;
   text-align: center;
   background:
-    radial-gradient(ellipse at center, #482078 0%, #160d2a 45%, #090711 100%);
+    radial-gradient(
+      ellipse at center,
+      #482078 0%,
+      #160d2a 45%,
+      #090711 100%
+    );
 }
 
 .region {
@@ -82,6 +90,7 @@ nav a:hover {
   font-weight: bold;
 }
 
+/* MAIN CONTENT */
 main {
   max-width: 1000px;
   margin: auto;
@@ -97,9 +106,13 @@ section h2 {
   margin-bottom: 25px;
 }
 
+/* PRODUCT GRID */
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(190px, 1fr)
+  );
   gap: 18px;
   margin: 25px 0 50px;
 }
@@ -129,6 +142,7 @@ section h2 {
   margin-bottom: 18px;
 }
 
+/* BUTTONS */
 .product-card button,
 .order-btn {
   background: #922cff;
@@ -147,6 +161,7 @@ section h2 {
   background: #b35cff;
 }
 
+/* ORDER SECTION */
 .order-section {
   background: #171125;
   border: 1px solid #49306c;
@@ -161,6 +176,7 @@ form label {
   font-weight: bold;
 }
 
+/* INPUT FIELDS */
 input {
   width: 100%;
   padding: 14px;
@@ -175,6 +191,7 @@ input:focus {
   border-color: #bd83ff;
 }
 
+/* SELECTED PACKAGE */
 #selectedPackage {
   background: #090711;
   border: 1px solid #49306c;
@@ -183,6 +200,7 @@ input:focus {
   color: #bd83ff;
 }
 
+/* PAYMENT METHODS */
 .payments {
   display: flex;
   gap: 12px;
@@ -197,18 +215,85 @@ input:focus {
   color: white;
   border-radius: 7px;
   cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.payment-btn:hover {
+  border-color: #bd83ff;
 }
 
 .payment-btn.selected {
   background: #57218a;
   border-color: #bd83ff;
+  box-shadow: 0 0 12px #922cff66;
 }
 
+/* QR PAYMENT SECTION */
+.qr-payment {
+  margin-top: 22px;
+  padding: 22px;
+  background: #100b20;
+  border: 1px solid #a64dff;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 0 15px #922cff22;
+}
+
+.qr-payment[hidden] {
+  display: none;
+}
+
+.qr-payment h3 {
+  color: #bd83ff;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.qr-payment img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 18px auto;
+  border-radius: 10px;
+  background: white;
+  padding: 5px;
+}
+
+.qr-payment p {
+  margin: 10px 0;
+  color: white;
+}
+
+#qrAccount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #d6aaff;
+}
+
+.qr-warning {
+  color: #ffc46b !important;
+  font-size: 13px;
+}
+
+/* ORDER MESSAGE */
 #message {
   margin-top: 15px;
   color: #bd83ff;
+  line-height: 1.6;
 }
 
+/* TRUST SECTION */
+.trust-section {
+  margin-top: 45px;
+}
+
+.trust-section .product-card {
+  min-height: 120px;
+}
+
+/* FOOTER */
 footer {
   background: #100b20;
   border-top: 1px solid #38205d;
@@ -218,6 +303,7 @@ footer {
   line-height: 2;
 }
 
+/* MOBILE RESPONSIVE */
 @media (max-width: 600px) {
   .navbar {
     justify-content: center;
@@ -226,6 +312,7 @@ footer {
 
   nav {
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero {
@@ -234,5 +321,13 @@ footer {
 
   .payments {
     flex-direction: column;
+  }
+
+  .order-section {
+    padding: 18px;
+  }
+
+  .qr-payment img {
+    max-width: 260px;
   }
 }
