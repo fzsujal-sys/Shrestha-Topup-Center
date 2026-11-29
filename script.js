@@ -25,14 +25,14 @@ const selectedPackageDisplay = document.getElementById("selectedPackage");
 const orderForm = document.getElementById("orderForm");
 const message = document.getElementById("message");
 
-// PAYMENT QR DETAILS
-const paymentQRs = {
+// PAYMENT QR DETAILSeSewa: {
+   const paymentQRs = {
   eSewa: {
-    image: "esewa-qr.jpeg",
+    image: "WhatsApp Image 2026-11-27 at 17.22.08.jpeg",
     title: "Pay with eSewa"
   },
   Khalti: {
-    image: "khalti-qr.jpeg",
+    image: "WhatsApp Image 2026-11-27 at 17.22.09.jpeg",
     title: "Pay with Khalti"
   }
 };
