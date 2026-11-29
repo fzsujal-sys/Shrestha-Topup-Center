@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHRESTHA TOPUP CENTER - Free Fire Bangladesh Diamond Top-up">
+  <title>SHRESTHA TOPUP CENTER | Free Fire BD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">🔥 SHRESTHA TOPUP CENTER</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Diamonds</a>
+      <a href="#support">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="region">BANGLADESH SERVER (BD)</span>
+      <h1>FREE FIRE DIAMONDS</h1>
+      <p>Top up your favourite game with SHRESTHA TOPUP CENTER.</p>
+      <a href="#products" class="hero-btn">BUY DIAMONDS</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="products">
+      <h2>💎 Diamond Packages</h2>
+      <p class="subtitle">Choose your preferred diamond package.</p>
+
+      <div class="products" id="productsList"></div>
+    </section>
+
+    <section class="order-section" id="order">
+      <h2>Place Your Order</h2>
+
+      <form id="orderForm">
+        <label for="uid">Free Fire Player UID</label>
+        <input
+          type="text"
+          id="uid"
+          placeholder="Enter your Player UID"
+          required
+        >
+
+        <label for="nickname">Player Nickname (optional)</label>
+        <input
+          type="text"
+          id="nickname"
+          placeholder="Enter player nickname"
+        >
+
+        <label>Selected Package</label>
+        <div id="selectedPackage">Please select a package first.</div>
+
+        <label>Payment Method</label>
+        <div class="payments">
+          <button type="button" class="payment-btn" data-payment="eSewa">
+            eSewa
+          </button>
+          <button type="button" class="payment-btn" data-payment="Khalti">
+            Khalti
+          </button>
+        </div>
+
+        <button type="submit" class="order-btn">
+          CONTINUE TO ORDER
+        </button>
+
+        <p id="message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer id="support">
+    <h3>SHRESTHA TOPUP CENTER</h3>
+    <p>Free Fire BD Diamond Store</p>
+    <p>Secure Payments | Customer Support</p>
+    <p>© 2026 SHRESTHA TOPUP CENTER</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
