@@ -1,20 +1,19 @@
 
 const packages = [
-  { name: "115 Diamonds", price: 100 },
+  { name: "25 Diamonds", price: 30},
+  { name: "50 Diamonds", price:55 },
+  { name: "115 Diamonds", price: 105 },
   { name: "240 Diamonds", price: 210 },
-  { name: "480 Diamonds", price: 390 },
-  { name: "610 Diamonds", price: 500 },
-  { name: "850 Diamonds", price: 700 },
-  { name: "1090 Diamonds", price: 900 },
-  { name: "1240 Diamonds", price: 995 },
-  { name: "1850 Diamonds", price: 1480 },
-  { name: "2530 Diamonds", price: 1900 },
-  { name: "5060 Diamonds", price: 4200 },
-  { name: "10120 Diamonds", price: 8200 },
-  { name: "20240 Diamonds", price: 18550 },
-  { name: "Monthly Membership", price: 1080 },
+  { name: "480 Diamonds", price: 310 },
+  { name: "610 Diamonds", price: 510 },
+  { name: "850 Diamonds", price: 710 },
+  { name: "1240 Diamonds", price: 1020 },
+  { name: "1850 Diamonds", price: 1530 },
+  { name: "2530 Diamonds", price: 2020 },
+  { name: "5060 Diamonds", price: 4040 },
+  { name: "10120 Diamonds", price: 8070 },
+  { name: "Monthly Membership", price: 1070 },
   { name: "Weekly Membership", price: 220 },
-  { name: "Weekly Lite", price: 70 }
 ];
 
 const paymentQRs = {
@@ -31,6 +30,8 @@ const paymentQRs = {
 let selectedPackage = null;
 let selectedPayment = null;
 
+const supabaseClient = window.supabaseClient;
+
 const productsList = document.getElementById("productsList");
 const selectedPackageText = document.getElementById("selectedPackage");
 const qrPayment = document.getElementById("qrPayment");
@@ -38,6 +39,8 @@ const qrTitle = document.getElementById("qrTitle");
 const qrImage = document.getElementById("qrImage");
 const qrAccount = document.getElementById("qrAccount");
 const message = document.getElementById("message");
+const receiptInput = document.getElementById("paymentReceipt");
+const orderForm = document.getElementById("orderForm");
 
 // Display diamond packages
 packages.forEach((item) => {
@@ -85,7 +88,7 @@ document.querySelectorAll("[data-payment]").forEach((button) => {
   });
 });
 
-// Handle missing QR images
+// Handle QR images
 qrImage.addEventListener("error", () => {
   qrImage.hidden = true;
   qrAccount.textContent = "QR image not found. Check the filename.";
@@ -95,34 +98,125 @@ qrImage.addEventListener("load", () => {
   qrImage.hidden = false;
 });
 
-// Order form
-document.getElementById("orderForm").addEventListener("submit", (event) => {
+// Upload receipt and save order
+orderForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const uid = document.getElementById("uid").value.trim();
-  const nickname = document.getElementById("nickname").value.trim();
+  try {
+    if (!supabaseClient) {
+      throw new Error("Database connection is unavailable.");
+    }
 
-  if (!selectedPackage) {
-    message.textContent = "Please select a diamond package.";
-    return;
+    const uid = document.getElementById("uid").value.trim();
+    const nickname = document.getElementById("nickname").value.trim();
+    const receipt = receiptInput.files[0];
+
+    if (!selectedPackage) {
+      throw new Error("Please select a diamond package.");
+    }
+
+    if (!/^\d{5,20}$/.test(uid)) {
+      throw new Error("Please enter a valid-looking Player UID.");
+    }
+
+    if (!selectedPayment) {
+      throw new Error("Please select eSewa or Khalti.");
+    }
+
+    if (!receipt) {
+      throw new Error("Please upload your payment screenshot.");
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(receipt.type)) {
+      throw new Error("Please upload a JPG, PNG or WebP image.");
+    }
+
+    if (receipt.size > 3 * 1024 * 1024) {
+      throw new Error("Screenshot must be smaller than 3 MB.");
+    }
+
+    if (!window.crypto || !crypto.randomUUID) {
+      throw new Error("Secure upload is unavailable. Please use HTTPS.");
+    }
+
+    message.textContent = "Uploading receipt and saving order...";
+
+    const extension = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp"
+    }[receipt.type];
+
+    const receiptPath =
+      "receipts/" + crypto.randomUUID() + "." + extension;
+
+    // Upload screenshot to private Supabase storage
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from("payment-receipts")
+      .upload(receiptPath, receipt, {
+        contentType: receipt.type,
+        upsert: false
+      });
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+    // Save order in database
+    const { data, error: orderError } = await supabaseClient
+      .from("orders")
+      .insert({
+        player_uid: uid,
+        player_nickname: nickname || null,
+        package_name: selectedPackage.name,
+        amount_npr: selectedPackage.price,
+        payment_method: selectedPayment,
+        payment_status: "pending",
+        order_status: "pending",
+        receipt_path: receiptPath
+      })
+      .select("id")
+      .single();
+
+    if (orderError) {
+      // Remove uploaded file if order saving fails
+      await supabaseClient
+        .storage
+        .from("payment-receipts")
+        .remove([receiptPath]);
+
+      throw orderError;
+    }
+
+    message.textContent =
+      "Order submitted successfully! Order ID: " +
+      data.id +
+      ". Payment is awaiting admin verification.";
+
+    orderForm.reset();
+
+    selectedPackage = null;
+    selectedPayment = null;
+
+    selectedPackageText.textContent =
+      "Please select a package first.";
+
+    qrPayment.hidden = true;
+
+    document.querySelectorAll("[data-payment]").forEach((button) => {
+      button.classList.remove("active");
+    });
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      error.message || "Something went wrong. Please try again.";
   }
-
-  if (!/^\d{5,20}$/.test(uid)) {
-    message.textContent = "Please enter a valid-looking Player UID.";
-    return;
-  }
-
-  if (!selectedPayment) {
-    message.textContent = "Please select eSewa or Khalti.";
-    return;
-  }
-
-  message.textContent =
-    "ORDER PREVIEW\n\n" +
-    "Package: " + selectedPackage.name + "\n" +
-    "Amount: Rs. " + selectedPackage.price + "\n" +
-    "Player UID: " + uid + "\n" +
-    "Player Name: " + (nickname || "Not provided") + "\n" +
-    "Payment: " + selectedPayment + "\n\n" +
-    "This is only an order preview. Payment is not verified and diamonds have not been delivered.";
 });
