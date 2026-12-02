@@ -1,72 +1,55 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #080610;
-  font-family: Arial, sans-serif;
-  color: white;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | SHRESTHA TOPUP CENTER</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
 
-.admin-container {
-  width: 90%;
-  max-width: 420px;
-  padding: 35px;
-  background: #151020;
-  border: 1px solid #7928ca;
-  border-radius: 18px;
-  box-shadow: 0 0 25px #7928ca55;
-}
+  <main class="admin-container">
+    <h1>SHRESTHA TOPUP CENTER</h1>
+    <p>Secure Admin Panel</p>
 
-.admin-container h1 {
-  text-align: center;
-  color: #b56aff;
-  margin-bottom: 10px;
-}
+    <section id="loginSection">
+      <h2>Admin Sign In</h2>
 
-.admin-container p {
-  text-align: center;
-  color: #aaa;
-  margin-bottom: 28px;
-}
+      <form id="loginForm">
+        <label for="email">Admin Email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter admin email"
+          required
+        >
 
-.admin-container label {
-  display: block;
-  margin: 15px 0 8px;
-}
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter admin password"
+          required
+        >
 
-.admin-container input {
-  width: 100%;
-  padding: 13px;
-  background: #090711;
-  border: 1px solid #49345f;
-  border-radius: 8px;
-  color: white;
-  outline: none;
-}
+        <button type="submit">SIGN IN</button>
+      </form>
+    </section>
 
-.admin-container input:focus {
-  border-color: #a855f7;
-}
+    <section id="dashboard" hidden>
+      <h2>Customer Orders</h2>
+      <button id="logoutButton" type="button">Logout</button>
+      <p id="statusMessage"></p>
+      <div id="ordersList"></div>
+    </section>
 
-.admin-container button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 8px;
-  background: #8b2be2;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-}
+    <p id="message"></p>
+  </main>
 
-.admin-container button:hover {
-  background: #a64cff;
-}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
